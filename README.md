@@ -2,6 +2,8 @@
 # Velvet Brew Cafe
  
 **Good Coffee. Great Moments.**
+
+[**Live Demo**](https://velvet-brew-cafee.netlify.app/)
  
 A modern cafe website with online ordering and a full admin dashboard. It runs entirely in the browser, no backend needed.
  
