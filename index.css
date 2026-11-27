@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+body {
+  @apply bg-cream text-espresso font-sans antialiased;
+}
+:focus-visible {
+  outline: 2px solid #c99a5b;
+  outline-offset: 2px;
+}
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 font-medium transition active:scale-95 disabled:opacity-50;
+}
+.inp {
+  @apply w-full rounded-xl border border-coffee/30 bg-white px-4 py-3;
+}
+.noscroll {
+  scrollbar-width: none;
+}
+.noscroll::-webkit-scrollbar {
+  display: none;
+}
+/* Admin theme: change these 3 values to re-colour the whole dashboard (teal example: #4FB3A9 / #3FA79B / #DDF1EE) */
+:root {
+  --side: #6f4e37;
+  --ac: #6f4e37;
+  --soft: #f1e8dd;
+}
+.side {
+  background: var(--side);
+}
+.ac {
+  background: var(--ac);
+  color: #fff;
+}
+.soft {
+  background: var(--soft);
+}
+.act {
+  color: var(--ac);
+}
