@@ -1,284 +1,142 @@
-# ☕ Velvet Brew Cafe
-
-A modern, responsive cafe website with a full **customer storefront** and an **admin dashboard**, built with React, TypeScript, Vite and Tailwind CSS.
-
-The project runs **100% in the browser, with no backend required**. A built-in mock API stores everything (menu, offers, orders, messages, settings) in `localStorage`, so you can clone it and try it in under a minute.
-
-> **Good Coffee. Great Moments.**
-
+<div align="center">
+# Velvet Brew Cafe
+ 
+**Good Coffee. Great Moments.**
+ 
+A modern cafe website with online ordering and a full admin dashboard. It runs entirely in the browser, no backend needed.
+ 
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3-06B6D4?logo=tailwindcss&logoColor=white)
+![Framer Motion](https://img.shields.io/badge/Framer_Motion-11-black?logo=framer&logoColor=white)
+ 
+</div>
 ---
-
-## ✨ Features
-
-### Customer Storefront
-- 🏠 Hero section, About and Contact sections, all editable from the admin panel
-- 📖 Menu with category filters and live search
-- 🛒 Cart drawer with quantity controls (cart persists across reloads)
-- 🎁 Special offers applied automatically at checkout: **percentage off**, **fixed amount off** and **Buy 1 Get 1**
-- 🧾 Order placement for **pickup** or **dine-in**, with name and phone validation and an order number (e.g. `VB-A1B2C3`)
-- 🎬 "Inside Our Cafe" reels section with video clips
-- 💬 Contact form with a honeypot spam trap
-- 📱 Fully responsive, with accessible labels and reduced-motion support
-
-### Admin Dashboard (`/admin`)
-- 📊 **Overview**: total orders, today's orders, total sales, active offers and recent orders
-- 🍽️ **Menu**: add, edit, delete items and toggle availability
-- 🏷️ **Offers**: create offers with start and end dates, and attach them to specific products
-- 📋 **Orders**: search, filter by status or date, and update order status
-- 🎥 **Reels**: manage the video clips shown on the site
-- ✉️ **Messages**: read customer messages from the contact form
-- ⚙️ **Settings**: cafe name, logo, phone, email, address, hours, social links, hero text, currency, and pickup/dine-in switches
-
-Changes made in Admin show up on the customer site instantly.
-
----
-
-## 🛠️ Tech Stack
-
-| Area | Tools |
+ 
+## About
+ 
+Velvet Brew Cafe is a frontend project for a specialty coffee shop. Customers can browse the menu, see live offers, watch reels and place a pickup or dine-in order. The cafe owner gets an admin dashboard to manage everything, and changes appear on the customer site instantly.
+ 
+> **Note:** This is a standalone demo. All data (menu, offers, orders, messages, settings) is saved in the browser's `localStorage`, so there is no server or database. All phone numbers, emails and addresses in the sample data are placeholders.
+ 
+## Features
+ 
+### Customer Site
+- Hero section, about section, contact section and an animated, responsive layout
+- **Menu** with category tabs (Coffee, Desserts, Bakery, Savory) and product cards
+- **Cart** that is saved across refreshes
+- **Pickup or dine-in ordering** with name and phone validation, and an order number (`VB-XXXXXX`) on success
+- **Smart offers** applied automatically: Buy 1 Get 1, fixed amount off, and percentage off, with start and end dates
+- **Video reels** section with sound toggle
+- **Contact form** with a spam-trap field
+- WhatsApp, Instagram and Google Maps links, all editable from admin
+- Respects `prefers-reduced-motion`
+### Admin Dashboard
+- **Overview** with stats: total orders, today's orders, products, live offers and total sales, plus recent orders
+- **Products**: add, edit, delete and mark items available or unavailable
+- **Offers**: create and schedule offers with a type, value and applicable products
+- **Orders**: search by name or order number, filter by status or date, and update status
+- **Reels**: manage videos, captions, order and active state
+- **Messages**: read customer enquiries
+- **Settings**: cafe name, logo, contact details, opening hours, hero text, currency, and turn pickup or dine-in on or off
+- Easy re-theming: change 3 CSS variables in `src/index.css` to recolour the whole dashboard
+## Tech Stack
+ 
+| Tool | Use |
 | --- | --- |
-| Framework | React 18 + TypeScript |
-| Build tool | Vite 5 |
-| Styling | Tailwind CSS 3 |
-| Routing | React Router v6 |
-| Animation | Framer Motion |
-| Icons | Lucide React |
-| Data | `localStorage` mock API (`src/api.ts`) |
-
----
-
-## 🚀 Getting Started
-
-**Prerequisites:** Node.js 18 or newer.
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/<your-username>/velvet-brew-frontend.git
-cd velvet-brew-frontend/fe
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the dev server
-npm run dev
-```
-
-Open **http://localhost:5173** in your browser.
-
-### Other scripts
-
-```bash
-npm run build     # type-check and create a production build
-npm run preview   # preview the production build locally
-```
-
----
-
-## 🔐 Admin Access (Demo)
-
-Go to **http://localhost:5173/admin/login** and sign in with:
-
-| Email | Password |
-| --- | --- |
-| `admin@demo.com` | `admin123` |
-
-> ⚠️ These are demo credentials stored in the client code. They are **not secure**. Replace them with real authentication before using this in production.
-
----
-
-## 📁 Project Structure
-
+| React 18 + TypeScript | UI and type safety |
+| Vite 5 | Dev server and build tool |
+| Tailwind CSS 3 | Styling (custom `espresso`, `coffee`, `cream`, `gold` colours) |
+| React Router 6 | Customer and admin routes |
+| Framer Motion 11 | Animations |
+| Lucide React | Icons |
+| localStorage | Demo database |
+ 
+## Project Structure
+ 
 ```
 fe/
 ├── public/
 │   └── robots.txt
 ├── src/
-│   ├── Store.tsx      # Customer storefront (menu, cart, offers, checkout, contact)
-│   ├── Admin.tsx      # Admin login + dashboard (all management tabs)
-│   ├── api.ts         # localStorage mock API with the same shape as a real server
-│   ├── main.tsx       # App entry point and routes
-│   └── index.css      # Tailwind setup + theme variables
+│   ├── Store.tsx        # Customer site (menu, cart, offers, reels, contact)
+│   ├── Admin.tsx        # Admin login + dashboard
+│   ├── api.ts           # Demo "backend" using localStorage
+│   ├── main.tsx         # Routes
+│   └── index.css        # Tailwind + admin theme variables
 ├── index.html
 ├── tailwind.config.js
 ├── vite.config.ts
 └── package.json
 ```
-
----
-
-## 🎨 Customization
-
-- **Brand colors:** edit `espresso`, `coffee`, `cream` and `gold` in `tailwind.config.js`.
-- **Admin theme:** change the `--side`, `--ac` and `--soft` CSS variables in `src/index.css`.
-- **Cafe details and content:** use **Admin → Settings** (no code needed).
-- **Reset all data:** clear the site's data in your browser (DevTools → Application → Clear site data).
-
----
-
-## 🔌 Connecting a Real Backend
-
-The mock API in `src/api.ts` mirrors the shape of a real REST API (`/products`, `/offers`, `/orders`, `/admin/...`). To move to a real server:
-
-1. Replace `src/api.ts` with a `fetch`-based `api()` function that calls `/api` + path.
-2. Run your backend on `http://localhost:5000`. The Vite dev server already proxies `/api` there (see `vite.config.ts`).
-3. Replace the demo admin login with real authentication.
-
----
-
-## 📝 Notes
-
-- Orders, messages and settings live only in the visitor's own browser, so they are **not shared between devices**.
-- Demo contact details, images (Unsplash) and reel videos are placeholders. Replace them from the Admin panel.
-
----
-
-## 🤝 Contributing
-
-Suggestions and pull requests are welcome. Fork the repo, create a feature branch and open a PR.
-
-## 📄 License
-
-Add your preferred license here (for example, MIT).
-
-# ☕ Velvet Brew Cafe
-
-A modern, responsive cafe website with a full **customer storefront** and an **admin dashboard**, built with React, TypeScript, Vite and Tailwind CSS.
-
-The project runs **100% in the browser, with no backend required**. A built-in mock API stores everything (menu, offers, orders, messages, settings) in `localStorage`, so you can clone it and try it in under a minute.
-
-> **Good Coffee. Great Moments.**
-
----
-
-## ✨ Features
-
-### Customer Storefront
-- 🏠 Hero section, About and Contact sections, all editable from the admin panel
-- 📖 Menu with category filters and live search
-- 🛒 Cart drawer with quantity controls (cart persists across reloads)
-- 🎁 Special offers applied automatically at checkout: **percentage off**, **fixed amount off** and **Buy 1 Get 1**
-- 🧾 Order placement for **pickup** or **dine-in**, with name and phone validation and an order number (e.g. `VB-A1B2C3`)
-- 🎬 "Inside Our Cafe" reels section with video clips
-- 💬 Contact form with a honeypot spam trap
-- 📱 Fully responsive, with accessible labels and reduced-motion support
-
-### Admin Dashboard (`/admin`)
-- 📊 **Overview**: total orders, today's orders, total sales, active offers and recent orders
-- 🍽️ **Menu**: add, edit, delete items and toggle availability
-- 🏷️ **Offers**: create offers with start and end dates, and attach them to specific products
-- 📋 **Orders**: search, filter by status or date, and update order status
-- 🎥 **Reels**: manage the video clips shown on the site
-- ✉️ **Messages**: read customer messages from the contact form
-- ⚙️ **Settings**: cafe name, logo, phone, email, address, hours, social links, hero text, currency, and pickup/dine-in switches
-
-Changes made in Admin show up on the customer site instantly.
-
----
-
-## 🛠️ Tech Stack
-
-| Area | Tools |
-| --- | --- |
-| Framework | React 18 + TypeScript |
-| Build tool | Vite 5 |
-| Styling | Tailwind CSS 3 |
-| Routing | React Router v6 |
-| Animation | Framer Motion |
-| Icons | Lucide React |
-| Data | `localStorage` mock API (`src/api.ts`) |
-
----
-
-## 🚀 Getting Started
-
-**Prerequisites:** Node.js 18 or newer.
-
+ 
+## Getting Started
+ 
+**Requirements:** [Node.js](https://nodejs.org) (LTS version)
+ 
 ```bash
 # 1. Clone the repository
 git clone https://github.com/<your-username>/velvet-brew-frontend.git
 cd velvet-brew-frontend/fe
-
+ 
 # 2. Install dependencies
 npm install
-
+ 
 # 3. Start the dev server
 npm run dev
 ```
-
-Open **http://localhost:5173** in your browser.
-
-### Other scripts
-
-```bash
-npm run build     # type-check and create a production build
-npm run preview   # preview the production build locally
-```
-
----
-
-## 🔐 Admin Access (Demo)
-
-Go to **http://localhost:5173/admin/login** and sign in with:
-
-| Email | Password |
+ 
+Open `http://localhost:5173`.
+ 
+## Admin Access
+ 
+| Page | URL |
 | --- | --- |
-| `admin@demo.com` | `admin123` |
-
-> ⚠️ These are demo credentials stored in the client code. They are **not secure**. Replace them with real authentication before using this in production.
-
----
-
-## 📁 Project Structure
-
+| Login | `http://localhost:5173/admin/login` |
+| Dashboard | `http://localhost:5173/admin` |
+ 
+**Demo credentials:** `admin@demo.com` / `admin123`
+ 
+These credentials are for the demo only. To reset all data, clear the site data in your browser.
+ 
+## Scripts
+ 
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks and creates a production build in `dist/` |
+| `npm run preview` | Previews the production build locally |
+ 
+## Using a Real Backend
+ 
+`src/api.ts` is built with the same API shape as a real server. To connect an Express API later, replace that file with a `fetch`-based `api()` function that calls `/api` + path. The Vite dev server already proxies `/api` to `http://localhost:5000`.
+ 
+## Deployment
+ 
+```bash
+npm run build
 ```
-fe/
-├── public/
-│   └── robots.txt
-├── src/
-│   ├── Store.tsx      # Customer storefront (menu, cart, offers, checkout, contact)
-│   ├── Admin.tsx      # Admin login + dashboard (all management tabs)
-│   ├── api.ts         # localStorage mock API with the same shape as a real server
-│   ├── main.tsx       # App entry point and routes
-│   └── index.css      # Tailwind setup + theme variables
-├── index.html
-├── tailwind.config.js
-├── vite.config.ts
-└── package.json
+ 
+Upload the `dist/` folder to **Netlify** or **Vercel**.
+ 
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Output directory | `dist` |
+ 
+Because the app uses React Router, add a `public/_redirects` file for Netlify so links like `/admin/login` do not show a 404:
+ 
 ```
-
----
-
-## 🎨 Customization
-
-- **Brand colors:** edit `espresso`, `coffee`, `cream` and `gold` in `tailwind.config.js`.
-- **Admin theme:** change the `--side`, `--ac` and `--soft` CSS variables in `src/index.css`.
-- **Cafe details and content:** use **Admin → Settings** (no code needed).
-- **Reset all data:** clear the site's data in your browser (DevTools → Application → Clear site data).
-
----
-
-## 🔌 Connecting a Real Backend
-
-The mock API in `src/api.ts` mirrors the shape of a real REST API (`/products`, `/offers`, `/orders`, `/admin/...`). To move to a real server:
-
-1. Replace `src/api.ts` with a `fetch`-based `api()` function that calls `/api` + path.
-2. Run your backend on `http://localhost:5000`. The Vite dev server already proxies `/api` there (see `vite.config.ts`).
-3. Replace the demo admin login with real authentication.
-
----
-
-## 📝 Notes
-
-- Orders, messages and settings live only in the visitor's own browser, so they are **not shared between devices**.
-- Demo contact details, images (Unsplash) and reel videos are placeholders. Replace them from the Admin panel.
-
----
-
-## 🤝 Contributing
-
-Suggestions and pull requests are welcome. Fork the repo, create a feature branch and open a PR.
-
-## 📄 License
-
-Add your preferred license here (for example, MIT).
-
+/*    /index.html   200
+```
+ 
+## Credits
+ 
+- Sample menu photos are from [Unsplash](https://unsplash.com) and the demo reel video is from MDN. Replace them with your own before going live.
+- Designed and developed by **Nayan** at [Autocraft Web](https://instagram.com/Autocraft.web), Surat.
+<div align="center">
+If you like this project, give it a star.
+ 
+</div>
+ 
